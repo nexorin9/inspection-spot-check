@@ -1,0 +1,50 @@
+{
+  "name": "inspection-spot-check",
+  "version": "1.0.0",
+  "description": "以历年医保飞检案例中提炼的异常模式为规则模板，在医院日常运营数据中主动巡查同类信号，输出自查清单与整改建议",
+  "main": "dist/index.js",
+  "bin": {
+    "inspect": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "inspect": "node dist/cli.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "serve": "node dist/web/server.js"
+  },
+  "keywords": [
+    "medical",
+    "insurance",
+    "inspection",
+    "hospital",
+    "healthcare"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^12.1.0",
+    "cors": "^2.8.6",
+    "csv-parse": "^5.5.6",
+    "dotenv": "^16.4.5",
+    "echarts": "^5.5.0",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "inquirer": "^9.2.20",
+    "open": "^10.1.0",
+    "uuid": "^10.0.0",
+    "xlsx": "^0.18.5",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^4.17.21",
+    "@types/inquirer": "^9.0.7",
+    "@types/node": "^20.14.10",
+    "@types/uuid": "^10.0.0",
+    "tsx": "^4.16.2",
+    "typescript": "^5.5.3",
+    "vitest": "^2.0.2"
+  }
+}

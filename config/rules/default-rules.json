@@ -1,0 +1,99 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-04-13T00:00:00.000Z",
+  "rules": [
+    {
+      "id": "b01",
+      "name": "疑似挂床住院",
+      "description": "同一患者出院3天内以相似诊断再次入院，疑似挂床住院",
+      "condition": {
+        "type": "time_window",
+        "description": "同一患者出院3天内以相似诊断再次入院",
+        "expression": "discharge_date + 3days >= next_admission_date && ICD_main_class similarity",
+        "params": {
+          "days": 3,
+          "similarityThreshold": 0.8
+        }
+      },
+      "severity": 1,
+      "enabled": true,
+      "version": "1.0.0",
+      "createdAt": "2026-04-13T00:00:00.000Z",
+      "updatedAt": "2026-04-13T00:00:00.000Z"
+    },
+    {
+      "id": "b02",
+      "name": "疑似分解住院",
+      "description": "同次住院中途出院且短期内重新入院，疑似分解计费",
+      "condition": {
+        "type": "time_window",
+        "description": "同次住院中途出院且7天内重新入院",
+        "expression": "interim_discharge && readmission_within_7days",
+        "params": {
+          "days": 7,
+          "costThreshold": 1.5
+        }
+      },
+      "severity": 2,
+      "enabled": true,
+      "version": "1.0.0",
+      "createdAt": "2026-04-13T00:00:00.000Z",
+      "updatedAt": "2026-04-13T00:00:00.000Z"
+    },
+    {
+      "id": "b03",
+      "name": "疑似药品虚记",
+      "description": "计费数量大于实际发药数量×容差系数，疑似药品虚记",
+      "condition": {
+        "type": "threshold",
+        "description": "计费数量 > 实际发药数量 × 容差系数",
+        "expression": "billing_quantity > dispensing_quantity × tolerance_factor",
+        "params": {
+          "toleranceFactor": 1.05
+        }
+      },
+      "severity": 1,
+      "enabled": true,
+      "version": "1.0.0",
+      "createdAt": "2026-04-13T00:00:00.000Z",
+      "updatedAt": "2026-04-13T00:00:00.000Z"
+    },
+    {
+      "id": "b04",
+      "name": "疑似串换项目",
+      "description": "耗材计费品牌与领用品牌不符，疑似串换项目",
+      "condition": {
+        "type": "comparison",
+        "description": "耗材计费品牌与实际领用品牌不匹配",
+        "expression": "billing_brand != dispensing_brand",
+        "params": {
+          "fuzzyMatch": true
+        }
+      },
+      "severity": 2,
+      "enabled": true,
+      "version": "1.0.0",
+      "createdAt": "2026-04-13T00:00:00.000Z",
+      "updatedAt": "2026-04-13T00:00:00.000Z"
+    },
+    {
+      "id": "b05",
+      "name": "疑似超限用药",
+      "description": "药品使用超出医保限制适应症或剂量，疑似超限用药",
+      "condition": {
+        "type": "pattern",
+        "description": "药品使用超出医保限制适应症或剂量限制",
+        "expression": "drug_usage violates drug_limit_rules",
+        "params": {
+          "checkIndication": true,
+          "checkDosage": true
+        }
+      },
+      "severity": 2,
+      "enabled": true,
+      "version": "1.0.0",
+      "createdAt": "2026-04-13T00:00:00.000Z",
+      "updatedAt": "2026-04-13T00:00:00.000Z"
+    }
+  ]
+}
